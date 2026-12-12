@@ -58,7 +58,8 @@ The bucket must exist before `terraform init`; this project does not create it. 
 ## Usage
 
 ```bash
-# Optional: override the defaults
+# Set ssh_allowed_cidr to your public IP followed by /32:
+#   curl https://checkip.amazonaws.com
 cp terraform.tfvars.example terraform.tfvars
 
 terraform init               # download providers, connect to the backend
@@ -93,7 +94,7 @@ Run this when you are done. The instance, its disk and its public IPv4 address c
 | `versions.tf` | Terraform and provider version constraints |
 | `providers.tf` | AWS provider and default tags |
 | `variables.tf` | Input variables |
-| `data.tf` | Data sources: availability zones, AMI, your public IP |
+| `data.tf` | Data sources: availability zones and AMI |
 | `network.tf` | VPC, subnets, gateway, route tables |
 | `security.tf` | Security groups and rules |
 | `compute.tf` | Key pair and EC2 instance |
@@ -101,7 +102,7 @@ Run this when you are done. The instance, its disk and its public IPv4 address c
 
 ## Terraform concepts
 
-- **Providers** are plugins that talk to an API. This project uses `aws` and `http`.
+- **Providers** are plugins that talk to an API. This project uses `aws`.
 - **Resources** are the things Terraform creates and manages, such as `aws_vpc.main`.
 - **Variables** make the configuration reusable; **outputs** expose results.
 - **Data sources** read existing information without creating anything.
@@ -112,5 +113,5 @@ Run this when you are done. The instance, its disk and its public IPv4 address c
 
 ## Troubleshooting
 
-- **SSH times out:** your public IP probably changed. Run `terraform apply` again to update the rule.
+- **SSH times out:** your public IP probably changed. Update `ssh_allowed_cidr` in `terraform.tfvars`, then run `terraform apply`.
 - **Website not loading:** wait for first boot, and use `http://`, not `https://`. Boot logs are in `/var/log/cloud-init-output.log` on the instance.

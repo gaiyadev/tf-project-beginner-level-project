@@ -19,12 +19,3 @@ data "aws_ami" "al2023" {
     values = ["hvm"]
   }
 }
-
-# Your current public IP, used to restrict SSH access
-data "http" "my_ip" {
-  url = "https://checkip.amazonaws.com"
-}
-
-locals {
-  ssh_cidr = coalesce(var.ssh_allowed_cidr, "${chomp(data.http.my_ip.response_body)}/32")
-}

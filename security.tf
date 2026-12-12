@@ -19,7 +19,7 @@ resource "aws_vpc_security_group_ingress_rule" "web_http" {
 resource "aws_vpc_security_group_ingress_rule" "web_ssh" {
   security_group_id = aws_security_group.web.id
   description       = "SSH"
-  cidr_ipv4         = local.ssh_cidr
+  cidr_ipv4         = var.ssh_allowed_cidr
   ip_protocol       = "tcp"
   from_port         = 22
   to_port           = 22

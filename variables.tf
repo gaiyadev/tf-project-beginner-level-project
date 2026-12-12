@@ -41,12 +41,12 @@ variable "public_key_path" {
 }
 
 variable "ssh_allowed_cidr" {
-  description = "CIDR allowed to SSH in. Leave null to use your current public IP."
+  description = "CIDR allowed to SSH in, such as your public IP followed by /32"
   type        = string
-  default     = null
+  nullable    = false
 
   validation {
-    condition     = var.ssh_allowed_cidr == null || can(cidrhost(var.ssh_allowed_cidr, 0))
+    condition     = can(cidrhost(var.ssh_allowed_cidr, 0))
     error_message = "ssh_allowed_cidr must be a valid CIDR block, such as 203.0.113.10/32."
   }
 }
